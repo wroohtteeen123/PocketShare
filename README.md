@@ -1,4 +1,4 @@
-# PocketShare 1.3.6
+# PocketShare 1.4.3
 
 Android 局域网 SMB 文件共享应用，使用内置 ARM64 Samba 运行时。应用最低支持 Android 9（API 28）；完整共享功能需要 ARM64 Root 设备。
 

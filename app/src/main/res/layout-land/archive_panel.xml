@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        style="@style/PageTitle"
+        android:text="@string/archive_title" />
+
+    <TextView
+        style="@style/PageCaption"
+        android:text="@string/archive_description" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- 左栏：监控状态开关 + 路径配置 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView style="@style/DashboardCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/archive_monitor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:text="@string/archive_monitor_switch"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textSize="16sp"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        android:id="@+id/archive_status"
+                        style="@style/PageCaption"
+                        android:accessibilityLiveRegion="polite" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/DashboardCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="@string/archive_locations" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/PocketTextField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/archive_source">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/archive_source_path"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:singleLine="true" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/archive_pick_source"
+                        style="@style/SecondaryAction"
+                        android:text="@string/select_directory" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/PocketTextField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/archive_output">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/archive_output_path"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textNoSuggestions"
+                            android:singleLine="true" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/archive_pick_output"
+                        style="@style/SecondaryAction"
+                        android:text="@string/select_directory" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- 右栏：格式与压缩参数 + 归档日志 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView style="@style/DashboardCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="@string/archive_format" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/archive_format_choice"
+                        style="@style/SecondaryAction"
+                        android:gravity="start|center_vertical"
+                        app:icon="@drawable/ic_expand_more"
+                        app:iconGravity="end" />
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/archive_level" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/archive_level_choice"
+                        style="@style/SecondaryAction"
+                        android:gravity="start|center_vertical"
+                        app:icon="@drawable/ic_expand_more"
+                        app:iconGravity="end" />
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/archive_existing"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="52dp"
+                        android:text="@string/archive_existing"
+                        android:textSize="16sp"
+                        android:textStyle="normal" />
+
+                    <TextView
+                        style="@style/PageCaption"
+                        android:text="@string/archive_rules" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/LogDashboardCard">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/archive_toggle_log"
+                        style="@style/SettingsSectionToggle"
+                        android:text="@string/records_title" />
+
+                    <TextView
+                        style="@style/PageCaption"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/archive_records_summary" />
+
+                    <TextView
+                        android:id="@+id/archive_log"
+                        style="@style/LogContent"
+                        android:paddingHorizontal="8dp"
+                        android:paddingBottom="8dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

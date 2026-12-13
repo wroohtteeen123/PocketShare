@@ -33,10 +33,15 @@ class AutoArchiveService : Service() {
         val level = prefs.getInt("level", 3)
         val existing = prefs.getBoolean("existing", false)
         worker.execute {
-            try { watch(File(source), File(destination), AutoArchiveEngine.Format.valueOf(format), level, existing) }
-            catch (error: Exception) {
+            try {
+                watch(File(source), File(destination), AutoArchiveEngine.Format.valueOf(format), level, existing)
+            } catch (error: OutOfMemoryError) {
+                if (!stopping) report(getString(R.string.archive_failed, error.message ?: "Out of memory"))
+            } catch (error: Exception) {
                 if (!stopping) report(getString(R.string.archive_failed, error.message ?: error.javaClass.simpleName))
-            } finally { stopSelf() }
+            } finally {
+                stopSelf()
+            }
         }
         return START_NOT_STICKY
     }
@@ -58,7 +63,10 @@ class AutoArchiveService : Service() {
             val names = items.map { it.name }.toSet()
             pending.keys.retainAll(names); retryAt.keys.retainAll(names); errors.keys.retainAll(names)
             // A removed and later reintroduced item is a new arrival.
-            history.all.keys.filter { it !in names }.forEach { history.edit().remove(it).apply() }
+            val staleKeys = history.all.keys.filter { it !in names }
+            if (staleKeys.isNotEmpty()) {
+                history.edit().apply { staleKeys.forEach(::remove) }.apply()
+            }
             for (item in items) {
                 if (stopping || Thread.currentThread().isInterrupted) return
                 try {

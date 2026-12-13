@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-SOURCE=${PROJECT_ROOT}/app/src/main/assets/samba-arm64
-REPLACEMENT=${PROJECT_ROOT}/app/src/main/assets/samba-arm64-real
+SOURCE=/mnt/c/Users/Jincheng/Desktop/SMB/app/src/main/assets/samba-arm64
+REPLACEMENT=/mnt/c/Users/Jincheng/Desktop/SMB/app/src/main/assets/samba-arm64-real
 BACKUP=/opt/pocketshare/samba-assets-symlink-backup
 
 test -d "$SOURCE"

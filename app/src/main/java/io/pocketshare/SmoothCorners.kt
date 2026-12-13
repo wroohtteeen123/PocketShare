@@ -17,9 +17,6 @@ import com.google.android.material.textfield.TextInputLayout
 
 /** Applies the reference radius and smoothing without shrinking short controls' radii. */
 internal class ContinuousCornerTreatment : CornerTreatment() {
-    private var cachedSmoothing = GraphicsSmoothCorner.SMOOTHING
-    private var cachedCubics = GraphicsSmoothCorner.cubics
-
     override fun getCornerPath(path: ShapePath, angle: Float, interpolation: Float, bounds: RectF, size: CornerSize) {
         val available = minOf(bounds.width(), bounds.height()).coerceAtLeast(0f) / 2f
         val radius = size.getCornerSize(bounds).coerceIn(0f, available)
@@ -32,13 +29,14 @@ internal class ContinuousCornerTreatment : CornerTreatment() {
     }
 
     private fun appendCorner(path: ShapePath, angle: Float, interpolation: Float, radius: Float, smoothing: Float) {
-        if (cachedSmoothing != smoothing) {
-            cachedSmoothing = smoothing
-            cachedCubics = GraphicsSmoothCorner.create(smoothing)
+        val cubics = if (smoothing == GraphicsSmoothCorner.SMOOTHING) {
+            GraphicsSmoothCorner.cubics
+        } else {
+            GraphicsSmoothCorner.create(smoothing)
         }
         val r = radius * interpolation
         path.reset(0f, r * (1f + smoothing), 180f, 180f - angle)
-        cachedCubics.forEach { cubic ->
+        cubics.forEach { cubic ->
             path.cubicToPoint(
                 cubic.control0X * r, cubic.control0Y * r,
                 cubic.control1X * r, cubic.control1Y * r,
@@ -49,8 +47,10 @@ internal class ContinuousCornerTreatment : CornerTreatment() {
 }
 
 internal object SmoothCorners {
+    private val defaultTreatment = ContinuousCornerTreatment()
+
     private fun model(original: ShapeAppearanceModel) = original.toBuilder()
-        .setAllCorners(ContinuousCornerTreatment()).build()
+        .setAllCorners(defaultTreatment).build()
 
     fun apply(view: View) {
         when (view) {

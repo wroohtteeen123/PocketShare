@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 BUILD_ROOT=/opt/pocketshare
 NDK=/opt/android/android-ndk-r27c
@@ -10,10 +9,10 @@ TERMUX_ROOT="$BUILD_ROOT/termux-root"
 
 mkdir -p "$BUILD_ROOT"
 if [ ! -d "$SRC" ]; then
-  tar -xzf "${PROJECT_ROOT}/samba-latest.tar.gz" -C "$BUILD_ROOT"
+  tar -xzf /mnt/c/Users/Jincheng/Desktop/SMB/.artifacts/downloads/samba/samba-latest.tar.gz -C "$BUILD_ROOT"
 fi
 cd "$SRC"
-cp "${PROJECT_ROOT}/tools/android-cross-answers.txt" android-cross-answers.txt
+cp /mnt/c/Users/Jincheng/Desktop/SMB/tools/android-cross-answers.txt android-cross-answers.txt
 # Restore Samba's matching in-tree generator; Waf must compile it with HOSTCC.
 sed -i "s/if False:/if not bld.CONFIG_SET('USING_SYSTEM_COMPILE_ET'):/g" third_party/heimdal_build/wscript_build
 sed -i "/bld.env\['COMPILE_ET'\] = '\/usr\/bin\/compile_et'/d" third_party/heimdal_build/wscript_build

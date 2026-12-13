@@ -21,8 +21,8 @@ android {
         applicationId = "io.pocketshare"
         minSdk = 28
         targetSdk = 34
-        versionCode = 24
-        versionName = "1.3.6"
+        versionCode = 28
+        versionName = "1.4.3"
     }
 
     signingConfigs {

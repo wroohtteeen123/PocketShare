@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 ROOT=/opt/pocketshare/termux-samba
 DEBS="$ROOT/debs"
 DEPS="$ROOT/deps"
-ASSETS=${PROJECT_ROOT}/app/src/main/assets/samba-arm64
+ASSETS=/mnt/c/Users/Jincheng/Desktop/SMB/app/src/main/assets/samba-arm64
 BASE=https://packages.termux.dev/apt/termux-main
 
 mkdir -p "$DEBS" "$DEPS"

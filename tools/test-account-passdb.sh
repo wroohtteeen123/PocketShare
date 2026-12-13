@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "${PROJECT_ROOT}"
+cd /mnt/c/Users/Jincheng/Desktop/SMB
 test "$(id -u)" = 0
 test_root=$(mktemp -d /tmp/pocketshare-passdb-XXXXXX)
 chmod 700 "$test_root"

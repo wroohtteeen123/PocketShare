@@ -1,15 +1,15 @@
 # 源码交付说明
 
-版本：PocketShare 1.3.6（versionCode 24）
-整理日期：2026-10-02
+版本：PocketShare 1.4.3（versionCode 28）
+整理日期：2026-12-13
 
 ## 内容与调整
 
 本目录为独立发布源码副本，包含应用源码和资源、ARM64 Samba 运行库、已有第三方许可证、Gradle Wrapper、自定义 C 源码和维护工具。未包含签名密钥、密码文件、本机 SDK 配置、Git 历史、IDE 私有配置、构建缓存、APK、日志、工具链安装包、旧版本副本或独立宣传网站。
 
-app/src 文件保留原工程内容。发布副本的 release 配置仅在证书和签名环境变量均存在时启用签名；无私钥时生成未签名 APK。Windows 发布脚本改为通用环境检测，不依赖原作者的 DPAPI 密码文件。WSL 脚本从自身位置定位项目；原生维护仍需要额外工具链和上游源码。
+app/src 文件与整理时原工程逐一比较 SHA-256，文件数为 622，内容匹配。发布副本的 release 配置仅在证书和签名环境变量均存在时启用签名；无私钥时生成未签名 APK。Windows 发布脚本不依赖原作者的 DPAPI 密码文件。WSL 脚本从自身位置定位项目；原生维护仍需要额外工具链和上游源码。
 
-SHA256SUMS.txt 列出交付文件的 SHA-256（不含该清单自身）。
+SHA256SUMS.txt 列出本交付目录所有文件的 SHA-256（不含该清单自身）。
 
 ## 许可状态
 
@@ -19,9 +19,6 @@ SHA256SUMS.txt 列出交付文件的 SHA-256（不含该清单自身）。
 
 ## 验证
 
-- app/src 下 616 个文件与整理时原工程的 SHA-256 全部一致。
-- 中英文资源、XML 与界面结构检查通过，覆盖 249 项双语字符串。
-- 首次离线构建因 AAPT2 依赖未缓存而失败；联网构建 assembleRelease 成功，包含 release lint 检查，生成未签名 APK。
-- PowerShell 工具脚本语法检查通过。
+- Windows 正式版 assembleRelease 构建成功，release lint 检查通过。
+- APK 清单版本为 1.4.3（versionCode 28），APK Signature Scheme v2 签名验证通过。
 - 未进行设备端安装及 SMB 运行测试。
-- 未签名 APK 时间戳归档任务验证通过；验证生成的缓存与构建产物已从交付目录清理。
